@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CYB 292 CBT Test</title>
+<link rel="stylesheet" href="STYLE.CSS">
+</head>
+<body>
+
+<div class="container">
+
+<h1>CYB 292 CBT Test</h1>
+
+<div id="questionNumber"></div>
+
+<div id="question"></div>
+
+<div id="options"></div>
+
+<div class="buttons">
+<button id="prevBtn">Previous</button>
+<button id="nextBtn">Next</button>
+<button id="submitBtn">Submit</button>
+</div>
+
+<div id="result"></div>
+
+<div id="review"></div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+question:"Cybersecurity is the practice of protecting:",
+options:[
+"Buildings only",
+"Computer systems, networks, software, and data",
+"Roads",
+"Vehicles"
+],
+answer:1
+},
+
+{
+question:"Which of the following is NOT a cybersecurity goal?",
+options:[
+"Confidentiality",
+"Integrity",
+"Availability",
+"Popularity"
+],
+answer:3
+},
+
+{
+question:"Confidentiality means:",
+options:[
+"Data is always online",
+"Data is accessible only to authorized users",
+"Data can be modified freely",
+"Data is deleted"
+],
+answer:1
+},
+
+{
+question:"Integrity ensures that data:",
+options:[
+"Remains accurate and trustworthy",
+"Is always public",
+"Is encrypted",
+"Is hidden"
+],
+answer:0
+},
+
+{
+question:"Availability means:",
+options:[
+"Data can be accessed when needed",
+"Data is secret",
+"Data is deleted",
+"Data is duplicated"
+],
+answer:0
+},
+
+{
+question:"The CIA Triad stands for:",
+options:[
+"Confidentiality, Integrity, Availability",
+"Control, Internet, Access",
+"Cyber, Information, Attack",
+"Confidentiality, Internet, Authorization"
+],
+answer:0
+},
+
+{
+question:"Which of the following is malicious software?",
+options:[
+"Firewall",
+"Antivirus",
+"Malware",
+"Encryption"
+],
+answer:2
+},
+
+{
+question:"A fraudulent email designed to steal information is called:",
+options:[
+"Worm",
+"Trojan",
+"Phishing",
+"Firewall"
+],
+answer:2
+},
+
+{
+question:"An attack that encrypts data and demands payment is:",
+options:[
+"Spyware",
+"Ransomware",
+"Adware",
+"Firewall"
+],
+answer:1
+},
+
+{
+question:"A threat originating from within an organization is called:",
+options:[
+"External threat",
+"Insider threat",
+"Malware",
+"DoS"
+],
+answer:1
+},
+
+{
+question:"A DoS attack aims to:",
+options:[
+"Improve performance",
+"Overwhelm a server",
+"Encrypt files",
+"Scan ports"
+],
+answer:1
+},
+
+{
+question:"Which is an example of a technical control?",
+options:[
+"Security policy",
+"Firewall",
+"Employee training",
+"CCTV"
+],
+answer:1
+},
+
+{
+question:"Employees are considered:",
+options:[
+"Last line of defense",
+"First line of defense",
+"Attackers",
+"Vendors"
+],
+answer:1
+},
+
+{
+question:"Strong passwords help prevent:",
+options:[
+"Unauthorized access",
+"Hardware failure",
+"Flooding",
+"Fire outbreaks"
+],
+answer:0
+},
+
+{
+question:"The overall view of cyber threats facing organizations is called:",
+options:[
+"Security policy",
+"Threat landscape",
+"Encryption",
+"Audit trail"
+],
+answer:1
+},
+
+{
+question:"Malware is short for:",
+options:[
+"Managed software",
+"Malicious software",
+"Main software",
+"Manual software"
+],
+answer:1
+},
+
+{
+question:"Which malware attaches itself to files?",
+options:[
+"Virus",
+"Worm",
+"Spyware",
+"Adware"
+],
+answer:0
+},
+
+{
+question:"Which malware can spread without user action?",
+options:[
+"Trojan",
+"Virus",
+"Worm",
+"Rootkit"
+],
+answer:2
+},
+
+{
+question:"A Trojan is:",
+options:[
+"A firewall",
+"Malware disguised as legitimate software",
+"An antivirus",
+"A VPN"
+],
+answer:1
+},
+
+{
+question:"Spear phishing is:",
+options:[
+"Random phishing",
+"Targeted phishing",
+"Wireless phishing",
+"Internal phishing"
+],
+answer:1
+},
+
+/* ADD QUESTIONS 21 TO 40 HERE */
+
+];
+
+let currentQuestion = 0;
+let userAnswers = [];
+
+const questionNumber = document.getElementById("questionNumber");
+const questionText = document.getElementById("question");
+const optionsDiv = document.getElementById("options");
+const resultDiv = document.getElementById("result");
+const reviewDiv = document.getElementById("review");
+
+function loadQuestion(){
+
+questionNumber.innerHTML =
+"Question " + (currentQuestion + 1) +
+" of " + questions.length;
+
+questionText.innerHTML =
+questions[currentQuestion].question;
+
+optionsDiv.innerHTML = "";
+
+questions[currentQuestion].options.forEach(
+(option,index)=>{
+
+const label =
+document.createElement("label");
+
+label.classList.add("option");
+
+label.innerHTML =
+`<input type="radio"
+name="answer"
+value="${index}"
+${userAnswers[currentQuestion] == index ?
+"checked" : ""}>
+${option}`;
+
+optionsDiv.appendChild(label);
+
+});
+}
+
+loadQuestion();
+document.getElementById("nextBtn")
+.addEventListener("click",()=>{
+
+saveAnswer();
+
+if(currentQuestion <
+questions.length - 1){
+
+currentQuestion++;
+loadQuestion();
+
+}
+
+});
+
+document.getElementById("prevBtn")
+.addEventListener("click",()=>{
+
+saveAnswer();
+
+if(currentQuestion > 0){
+
+currentQuestion--;
+loadQuestion();
+
+}
+
+});
+
+function saveAnswer(){
+
+const selected =
+document.querySelector(
+'input[name="answer"]:checked'
+);
+
+if(selected){
+
+userAnswers[currentQuestion] =
+parseInt(selected.value);
+
+}
+
+}
+
+document.getElementById("submitBtn")
+.addEventListener("click",()=>{
+
+saveAnswer();
+
+let score = 0;
+
+reviewDiv.innerHTML = "";
+
+questions.forEach((q,index)=>{
+
+if(userAnswers[index] === q.answer){
+
+score++;
+
+}
+
+const div =
+document.createElement("div");
+
+div.classList.add("review");
+
+div.innerHTML =
+
+"<h3>Question "
++ (index+1)
++ "</h3>"
+
++ "<p>"
++ q.question
++ "</p>"
+
++ "<p>Your Answer: "
++ (userAnswers[index] != null
+? q.options[userAnswers[index]]
+: "Not Answered")
++ "</p>"
+
++ "<p class='correct'>Correct Answer: "
++ q.options[q.answer]
++ "</p>";
+
+reviewDiv.appendChild(div);
+
+});
+
+resultDiv.innerHTML =
+"Score: "
++ score
++ " / "
++ questions.length;
+
+});
+
+</script>
+
+</body>
+</html>
